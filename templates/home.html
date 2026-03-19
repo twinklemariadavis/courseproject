@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script> 
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    background-image: url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+
+}
+
+/* Navbar */
+.black-bg{
+    background-color:#302f2f;
+    padding:10px;
+}
+
+.black-bg .nav-link{
+    color:white;
+    font-size:22px;
+    font-weight:500;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<ul class="nav nav-pills black-bg">
+  <li class="nav-item">
+    <a class="nav-link active" href="{% url 'home' %}">Home</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link " href="{% url 'course' %}">Add Course</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'student' %}">Add Student</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'show' %}">Show Student Details</a>
+  </li>
+</ul>
+
+
+
+</body>
+</html>

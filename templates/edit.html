@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script> 
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<style>
+    .black-bg{
+    background-color:#302f2f;
+    padding:10px;
+}
+
+.black-bg .nav-link{
+    color:white;
+    font-size:22px;
+    font-weight:500;
+}
+body{
+      font-family: Arial, sans-serif;
+    background:blueviolet;
+}
+</style>
+</head>
+<body>
+    <ul class="nav nav-pills black-bg">
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'home' %}">Home</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link " href="{% url 'course' %}">Add Course</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link active" href="{% url 'student' %}">Add Student</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'show' %}">Show Student Details</a>
+  </li>
+</ul>
+
+    
+<div class="d-flex justify-content-center align-items-center" style="height:80vh;">
+    <div class="card shadow-lg p-5 mb-5 bg-body-tertiary rounded" style="width: 30rem;">
+      
+        <div class="card-body text-center">
+            <h2 class="card-title mb-4">Add Student</h2>
+  <form action="{% url 'edit_student' student.id %}" method="POST">
+            {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" class="form-control form-control-lg" name="sname" value="{{student.st_name}}">
+                </div>
+<div class="form-group">
+                    <input type="text" class="form-control form-control-lg" name="address" value="{{student.address}}">
+                </div>
+                <div class="form-group">
+                    <input type="number" class="form-control form-control-lg" name="age" value="{{student.age}}">
+                </div>
+                 <div class="form-group">
+                    <input type="date" class="form-control form-control-lg" name="sdate" value="{{student.sdate|date:'Y-m-d'}}">
+                </div>
+                <div class="form-group">
+               <select name="course" class="form-control form-control-lg">
+    <option value="">Select Course</option>
+
+    {% for course in courses %}
+        <option value="{{ course.id }}" 
+            {% if course.id == student.courseID.id %}selected{% endif %}>
+            {{ course.cname }}
+        </option>
+    {% endfor %}
+
+</select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block h2">Submit</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
